@@ -135,9 +135,9 @@ public class Region extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         renderWindow(graphics, this.width/2-150, this.height/2-200, 300, 400, "McOverTor Regions");
-        super.extractRenderState(graphics, mouseX,  mouseY, a);
+        super.extractRenderState(graphics);
 
         graphics.text(this.font, verText,2, this.height-10, 0xFFFFFFFF);
 
@@ -184,7 +184,7 @@ public class Region extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 var regList = TorRegionList.this;
                 var x = regList.getRowLeft();
                 var y = regList.getRowTop(ind);
@@ -201,7 +201,7 @@ public class Region extends Screen {
                     usedR.remove(code);
                 else
                     usedR.add(code);
-                regList.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                regList.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                 return true;
             }
 

@@ -67,12 +67,12 @@ public class ChangeIP extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
         final int centerY = this.height / 2-10;
         final int centerX = this.width / 2;
         renderWindow(graphics, (this.width - 200) / 2-10, centerY - 30, 220, 100, "McOverTor Connection");
 
-        super.extractRenderState(graphics,mouseX,mouseY,a);
+        super.extractRenderState(graphics);
 
         graphics.text(this.font,verText,2, this.height-10, 0xFFFFFFFF);
 

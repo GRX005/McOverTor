@@ -72,9 +72,9 @@ public class Settings extends Screen { //Non-changing parts of the buttons in th
      }
 //Override the render func, so we can render the elements above the window.
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta)  {
+    public void extractRenderState(GuiGraphicsExtractor graphics)  {
         renderWindow(graphics, (this.width - 200) / 2-50, this.height / 2 - 170, 300, 350, "McOverTor Settings");
-        super.extractRenderState(graphics,mouseX,mouseY,delta);
+        super.extractRenderState(graphics);
 
         graphics.text(this.font, verText,2, this.height-10, 0xFFFFFFFF);
 

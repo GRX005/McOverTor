@@ -49,7 +49,7 @@ public class SettCheckBox extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         final int borderColor = 0xFFFFFFFF;
 
         final int x = this.getX();

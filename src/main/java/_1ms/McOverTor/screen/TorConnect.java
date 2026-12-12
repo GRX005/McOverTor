@@ -81,7 +81,7 @@ public class TorConnect extends Screen {
 
     private String failToConnText = null;
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
 
         final int barWidth = 200;
         final int barHeight = 20;
@@ -92,7 +92,7 @@ public class TorConnect extends Screen {
         final int y = yhalf - 10;
         //context.drawGuiTexture(IMAGE_ID, x, y-270, 179, 108);
         renderWindow(graphics, x-110, y-80, barWidth+220, barHeight+140, "McOverTor Connection");
-        super.extractRenderState(graphics,mouseX,mouseY,a);
+        super.extractRenderState(graphics);
 
         graphics.text(this.font, verText,2, this.height-10, 0xFFFFFFFF);
 
@@ -102,7 +102,7 @@ public class TorConnect extends Screen {
         if(failToStart) {
             graphics.centeredText(this.font, "Failed to launch Tor, check logs.", xhalf, y + barHeight - 10, 0xFFFF0000);
             graphics.centeredText(this.font, "Error occurred!", xhalf, yhalf - 60, 0xFFFF5555);
-            cancelBtn.extractRenderState(graphics, mouseX, mouseY, a);
+            cancelBtn.extractRenderState(graphics);
             return;
         }
         if (failToConn) {

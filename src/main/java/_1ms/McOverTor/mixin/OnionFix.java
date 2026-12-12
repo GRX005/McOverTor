@@ -63,7 +63,7 @@ abstract class ChInit {
     private ServerAddress modifyServerAddress(ServerAddress original) {
         if(progress == 100 && SettingsMgr.get(TorOption.useTorDNS)) {
             int uniquePort = register(original);
-            return new ServerAddress("127.0.0.1", uniquePort);
+            return original.withHostAndPort("127.0.0.1", uniquePort);
         }
         return original;
     }
@@ -83,7 +83,7 @@ abstract class FixPing {
     private ServerAddress modifyServerAddress(ServerAddress original) {
         if(progress==100 && SettingsMgr.get(TorOption.useTorDNS)){
             int uniquePort = register(original);
-            return new ServerAddress("127.0.0.1", uniquePort);
+            return original.withHostAndPort("127.0.0.1", uniquePort);
         }
         return original;
     }
